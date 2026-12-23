@@ -40,6 +40,8 @@ Todos los scripts están definidos en [`package.json`](package.json):
 | `pnpm check` | Ejecuta validación de tipos y plantillas Astro (`astro check`). |
 | `pnpm build` | Compila el sitio estático en `dist/` (`astro build`). |
 | `pnpm preview` | Previsualiza localmente el contenido compilado de `dist/` (`astro preview`). |
+| `pnpm cf:preview` | Compila y sirve `dist/` con el runtime local de Cloudflare (`wrangler dev`) en `localhost:8787`, aplicando `_headers` y la página 404. |
+| `pnpm run deploy` | Compila y publica el sitio en Cloudflare Workers (`wrangler deploy`). |
 
 ## Rutas
 
@@ -57,7 +59,9 @@ Todos los scripts están definidos en [`package.json`](package.json):
 
 ```text
 .
-├── public/images/          # Imágenes estáticas y logotipo
+├── public/
+│   ├── _headers            # Encabezados HTTP de seguridad y caché para Cloudflare
+│   └── images/             # Imágenes estáticas y logotipo
 ├── src/
 │   ├── components/
 │   │   ├── icons/          # Íconos SVG
@@ -70,18 +74,36 @@ Todos los scripts están definidos en [`package.json`](package.json):
 │   └── types/              # Definiciones de tipos TypeScript
 ├── astro.config.mjs
 ├── package.json
-└── tsconfig.json
+├── tsconfig.json
+└── wrangler.jsonc          # Configuración de Cloudflare Workers (assets estáticos)
 ```
 
 > [!TIP]
 > Para actualizar teléfonos, correo, horarios o el catálogo de estudios sin tocar plantillas, edita los archivos dentro de [`src/data/`](src/data/).
 
-## Despliegue en Cloudflare Pages
+## Despliegue en Cloudflare Workers
 
-El sitio está preparado para desplegarse como aplicación estática en Cloudflare Pages:
+El sitio se publica como **Worker con assets estáticos** (la opción que Cloudflare recomienda para proyectos nuevos en lugar de Pages). No usa adaptador de Astro ni código de servidor: [`wrangler.jsonc`](wrangler.jsonc) solo indica que se sirva `dist/`, con la página 404 personalizada y URLs sin barra final (`/servicios`).
 
-- **Framework preset:** `Astro`
-- **Build command:** `pnpm build`
-- **Build output directory:** `dist`
+### Desde tu equipo
 
-Cloudflare Pages detecta automáticamente `dist/404.html` para rutas no encontradas y sirve cada ruta estática sin requerir adaptador de servidor.
+```bash
+pnpm wrangler login   # solo la primera vez
+pnpm run deploy
+```
+
+Wrangler muestra la URL `https://sonoris-web.<tu-subdominio>.workers.dev` al terminar.
+
+### Con despliegue automático (Workers Builds)
+
+1. Sube el repositorio a GitHub o GitLab.
+2. En el panel de Cloudflare, ve a **Workers & Pages → Create application → Import a repository** y elige el repositorio.
+3. Configura:
+   - **Build command:** `pnpm build`
+   - **Deploy command:** `pnpm wrangler deploy`
+4. Guarda y despliega. Cada push a la rama principal publica una versión nueva.
+
+Las versiones de las herramientas quedan fijadas en el repositorio: Node.js 24 en [`.node-version`](.node-version) y pnpm 12.16.1 en el campo `packageManager` de `package.json`.
+
+> [!NOTE]
+> [`public/_headers`](public/_headers) añade encabezados de seguridad, caché de un año para los archivos con hash de `/_astro/*` y `noindex` en las URLs `*.workers.dev`, para que los buscadores solo indexen tu dominio propio. Para conectar un dominio, ve a **Settings → Domains & Routes** del Worker.
