@@ -6,6 +6,11 @@
 
 Sitio web estático e informativo de **SONORIS — Especialistas en Audición y Equilibrio** (Puebla, México), construido con Astro 5, TypeScript, Tailwind CSS 4 y React 19.
 
+![Astro 5](https://img.shields.io/badge/Astro-5-BC52EE?logo=astro&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+
 ## Características principales
 
 - **Generación 100 % estática (SSG):** configurado con `output: 'static'` en [`astro.config.mjs`](astro.config.mjs), sin adaptador de servidor ni backend.
