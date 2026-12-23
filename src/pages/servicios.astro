@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ServicesCatalog } from '@/components/ui/ServicesCatalog';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Servicios y Estudios"
+  description="Catálogo de estudios de diagnóstico auditivo, tamizaje neonatal e infantil y tratamientos especializados en SONORIS."
+>
+  <main class="pt-[72px] min-h-screen bg-white">
+    {/* Page header */}
+    <div class="bg-brand-blue-deeper py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="font-display font-black text-4xl sm:text-5xl text-white mb-4">
+          Servicios y Estudios
+        </h1>
+        <p class="text-white/80 text-xl max-w-2xl mx-auto">
+          Diagnóstico, tamizaje y tratamiento auditivo especializado. Adaptado a todas las edades.
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <ServicesCatalog client:load />
+
+      {/* Help banner */}
+      <div class="mt-12 bg-brand-blue-light border border-brand-blue-mid rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="w-12 h-12 bg-brand-blue text-white rounded-xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <p class="font-display font-bold text-ink text-lg">¿No encuentras el estudio que necesitas?</p>
+          <p class="text-ink-soft text-sm mt-1">
+            Contáctanos directamente y con gusto te orientamos sobre el estudio más adecuado para tu situación.
+          </p>
+        </div>
+        <a
+          href={SITE.phoneHref}
+          class="flex-shrink-0 flex items-center gap-2 bg-brand-blue text-white font-bold px-6 py-3 rounded-full hover:bg-brand-blue-dark transition-colors text-sm whitespace-nowrap"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Llamar ahora
+        </a>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

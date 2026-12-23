@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description={`La página que buscas no existe en ${SITE.name}.`}
+>
+  <main class="pt-[72px] min-h-[75vh] bg-brand-gray-light flex items-center justify-center px-4 py-16">
+    <div class="max-w-lg w-full bg-white rounded-3xl shadow-sm border border-brand-gray-mid p-8 sm:p-10 text-center">
+      <p class="font-display font-black text-6xl text-brand-blue mb-3">404</p>
+      <h1 class="font-display font-black text-2xl sm:text-3xl text-ink mb-3">
+        Página no encontrada
+      </h1>
+      <p class="text-ink-soft mb-8">
+        La dirección que ingresaste no existe o cambió de ubicación. Puedes volver al inicio o explorar nuestros servicios.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a
+          href="/"
+          class="bg-brand-blue hover:bg-brand-blue-dark text-white font-bold px-6 py-3.5 rounded-full transition-colors"
+        >
+          Volver al inicio
+        </a>
+        <a
+          href="/servicios"
+          class="border border-brand-blue text-brand-blue hover:bg-brand-blue-light font-bold px-6 py-3.5 rounded-full transition-colors"
+        >
+          Ver servicios
+        </a>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

@@ -1,0 +1,142 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SCHEDULE } from '@/data/schedule';
+import { SERVICES } from '@/data/services';
+import { SITE } from '@/data/site';
+
+const steps = [
+  {
+    number: '1',
+    title: 'Identifica el estudio o consulta',
+    desc: 'Revisa nuestro catálogo o coméntanos tus síntomas para orientarte sobre la valoración adecuada.',
+  },
+  {
+    number: '2',
+    title: 'Comunícate por teléfono o correo',
+    desc: `Llámanos al ${SITE.phoneDisplay} o escríbenos a ${SITE.email} dentro de nuestro horario de atención.`,
+  },
+  {
+    number: '3',
+    title: 'Confirma tu fecha y horario',
+    desc: 'Te indicaremos la disponibilidad y cualquier recomendación previa para tu estudio.',
+  },
+];
+---
+
+<BaseLayout
+  title="Agendar Cita"
+  description="Información para agendar tu cita en SONORIS: canales de atención, horarios y estudios disponibles."
+>
+  <main class="pt-[72px] min-h-screen bg-brand-gray-light">
+    {/* Page header */}
+    <div class="bg-brand-blue-deeper py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="font-display font-black text-4xl sm:text-5xl text-white mb-4">Agendar Cita</h1>
+        <p class="text-white/80 text-xl max-w-2xl mx-auto">
+          {SITE.appointmentNote} Agenda directamente por teléfono o correo electrónico.
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+      {/* Main CTA card */}
+      <section class="bg-white rounded-3xl shadow-sm border border-brand-gray-mid p-8 sm:p-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <h2 class="font-display font-black text-2xl sm:text-3xl text-ink mb-3">
+              Canales para agendar
+            </h2>
+            <p class="text-ink-soft leading-relaxed mb-6">
+              Para confirmar disponibilidad en tiempo real y orientarte sobre el estudio que necesitas, comunícate directamente con recepción.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a
+                href={SITE.phoneHref}
+                class="flex-1 flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green-dark text-white font-bold px-6 py-4 rounded-2xl transition-colors shadow-sm"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                {SITE.phoneDisplay}
+              </a>
+              <a
+                href={SITE.emailHref}
+                class="flex-1 flex items-center justify-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold px-6 py-4 rounded-2xl transition-colors shadow-sm"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2" />
+                  <path d="M22 6l-10 7L2 6" />
+                </svg>
+                Enviar correo
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-brand-gray-light rounded-2xl p-6">
+            <h3 class="font-display font-bold text-lg text-ink mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5 text-brand-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              Horarios de atención
+            </h3>
+            <div class="space-y-2 text-sm">
+              {SCHEDULE.map(({ day, hours, closed }) => (
+                <div class:list={['flex justify-between', closed && 'opacity-50']}>
+                  <span class="text-ink-soft">{day}</span>
+                  <span class:list={[closed ? 'text-ink-muted' : 'text-ink font-semibold']}>{hours}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Steps */}
+      <section aria-labelledby="steps-heading">
+        <h2 id="steps-heading" class="font-display font-black text-2xl text-ink mb-6">
+          ¿Cómo funciona?
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {steps.map(({ number, title, desc }) => (
+            <div class="bg-white rounded-2xl p-6 border border-brand-gray-mid shadow-sm">
+              <div class="w-10 h-10 bg-brand-blue text-white rounded-full flex items-center justify-center font-display font-black mb-4">
+                {number}
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink mb-2">{title}</h3>
+              <p class="text-ink-soft text-sm leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Available studies summary */}
+      <section class="bg-white rounded-3xl shadow-sm border border-brand-gray-mid p-8" aria-labelledby="studies-heading">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <h2 id="studies-heading" class="font-display font-black text-2xl text-ink mb-1">
+              Estudios disponibles
+            </h2>
+            <p class="text-ink-soft text-sm">
+              Al comunicarte, puedes indicarnos cuál de estos estudios necesitas.
+            </p>
+          </div>
+          <a href="/servicios" class="text-brand-blue font-bold text-sm hover:underline">
+            Ver detalle completo →
+          </a>
+        </div>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {SERVICES.map((service) => (
+            <li class="bg-brand-gray-light rounded-xl px-4 py-3">
+              <div class="font-semibold text-ink text-sm">{service.name}</div>
+              <div class="text-xs text-ink-muted mt-0.5">
+                {service.category} · {service.duration}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </main>
+</BaseLayout>

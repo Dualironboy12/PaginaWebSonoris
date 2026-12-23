@@ -1,0 +1,148 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SCHEDULE } from '@/data/schedule';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Contacto"
+  description="Canales de contacto, horarios de atención y ubicación de SONORIS en Puebla."
+>
+  <main class="pt-[72px] min-h-screen bg-white">
+    {/* Page header */}
+    <div class="bg-brand-blue-deeper py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="font-display font-black text-4xl sm:text-5xl text-white mb-4">Contacto</h1>
+        <p class="text-white/80 text-xl max-w-2xl mx-auto">
+          Estamos aquí para atenderte. Comunícate directamente con nosotros por teléfono o correo electrónico.
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        {/* Direct contact channels */}
+        <div class="space-y-8">
+          <div>
+            <h2 class="font-display font-black text-2xl text-ink mb-6">Información de contacto</h2>
+            <ul class="space-y-5">
+              <li class="flex items-start gap-4">
+                <div class="w-11 h-11 bg-brand-blue text-white rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-ink-muted text-xs font-semibold uppercase tracking-wide mb-0.5">Teléfono</div>
+                  <div class="text-ink font-semibold text-lg">{SITE.phoneDisplay}</div>
+                  <a href={SITE.phoneHref} class="text-brand-blue text-sm font-semibold hover:underline">
+                    Llamar ahora →
+                  </a>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-4">
+                <div class="w-11 h-11 bg-brand-blue text-white rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="M22 6l-10 7L2 6" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-ink-muted text-xs font-semibold uppercase tracking-wide mb-0.5">Correo electrónico</div>
+                  <div class="text-ink font-semibold text-lg">{SITE.email}</div>
+                  <a href={SITE.emailHref} class="text-brand-blue text-sm font-semibold hover:underline">
+                    Enviar correo →
+                  </a>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-4">
+                <div class="w-11 h-11 bg-brand-blue text-white rounded-xl flex items-center justify-center flex-shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="text-ink-muted text-xs font-semibold uppercase tracking-wide mb-0.5">Ubicación</div>
+                  <div class="text-ink font-semibold text-lg">{SITE.location}</div>
+                  <a
+                    href={SITE.mapsHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-brand-blue text-sm font-semibold hover:underline"
+                  >
+                    Ver en Google Maps →
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          {/* Direct actions */}
+          <div class="bg-brand-blue-light border border-brand-blue-mid rounded-2xl p-6 space-y-4">
+            <h3 class="font-display font-bold text-lg text-ink">Atención directa</h3>
+            <p class="text-ink-soft text-sm leading-relaxed">
+              Para orientación sobre estudios, dudas o disponibilidad de citas, contáctanos por nuestros canales directos en horario de atención.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <a
+                href={SITE.phoneHref}
+                class="flex-1 flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green-dark text-white font-bold px-5 py-3 rounded-xl transition-colors text-sm"
+              >
+                Llamar al {SITE.phoneDisplay}
+              </a>
+              <a
+                href={SITE.emailHref}
+                class="flex-1 flex items-center justify-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold px-5 py-3 rounded-xl transition-colors text-sm"
+              >
+                Escribir correo
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Hours and map */}
+        <div class="space-y-8">
+          <div class="bg-brand-gray-light rounded-2xl p-6 sm:p-8">
+            <h2 class="font-display font-bold text-xl text-ink mb-4 flex items-center gap-2">
+              <svg class="w-5 h-5 text-brand-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              Horarios de atención
+            </h2>
+            <div class="space-y-2.5 text-sm">
+              {SCHEDULE.map(({ day, hours, closed }) => (
+                <div class:list={['flex justify-between', closed && 'opacity-50']}>
+                  <span class="text-ink-soft">{day}</span>
+                  <span class:list={[closed ? 'text-ink-muted' : 'text-ink font-semibold']}>{hours}</span>
+                </div>
+              ))}
+            </div>
+            <p class="text-ink-muted text-xs mt-4">{SITE.appointmentNote}</p>
+          </div>
+
+          <div class="rounded-2xl overflow-hidden h-56 bg-brand-blue-light border border-brand-blue-mid flex items-center justify-center px-6">
+            <div class="text-center text-brand-blue">
+              <svg class="w-10 h-10 mx-auto mb-3 opacity-60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <p class="font-semibold text-sm">{SITE.location}</p>
+              <a
+                href={SITE.mapsHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-brand-blue underline text-sm hover:text-brand-blue-dark mt-1 block"
+              >
+                Abrir ubicación en Google Maps →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>

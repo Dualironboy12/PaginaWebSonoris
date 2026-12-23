@@ -1,0 +1,88 @@
+---
+import { FOOTER_LINKS, SITE } from '@/data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-brand-blue-deeper text-white" role="contentinfo">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-3 gap-10">
+    {/* Brand */}
+    <div>
+      <img
+        src="/images/logotipo-sonoris.png"
+        alt={SITE.name}
+        class="h-10 w-auto object-contain brightness-0 invert mb-4"
+      />
+      <p class="text-white/70 text-sm leading-relaxed">
+        {SITE.tagline}. Cuidado auditivo profesional y humano para toda la familia.
+      </p>
+    </div>
+
+    {/* Navigation links */}
+    <div>
+      <h2 class="font-display font-bold text-lg mb-4">Navegación</h2>
+      <ul class="space-y-2">
+        {FOOTER_LINKS.map(({ label, href }) => (
+          <li>
+            <a
+              href={href}
+              class="text-white/70 hover:text-white text-sm transition-colors flex items-center gap-2"
+            >
+              <svg class="w-3 h-3 opacity-60" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6" />
+              </svg>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {/* Contact info */}
+    <div>
+      <h2 class="font-display font-bold text-lg mb-4">Contacto</h2>
+      <ul class="space-y-3 text-sm text-white/80">
+        <li>
+          <a href={SITE.phoneHref} class="flex items-start gap-3 hover:text-white transition-colors">
+            <svg class="w-4 h-4 mt-0.5 text-brand-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>{SITE.phoneDisplay}</span>
+          </a>
+        </li>
+        <li>
+          <a href={SITE.emailHref} class="flex items-start gap-3 hover:text-white transition-colors">
+            <svg class="w-4 h-4 mt-0.5 text-brand-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="M22 6l-10 7L2 6" />
+            </svg>
+            <span>{SITE.email}</span>
+          </a>
+        </li>
+        <li class="flex items-start gap-3">
+          <svg class="w-4 h-4 mt-0.5 text-brand-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+          <span>{SITE.location}</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <svg class="w-4 h-4 mt-0.5 text-brand-green flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span>{SITE.scheduleSummary}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-white/50 text-xs">
+      <span>
+        © {year} {SITE.name} — {SITE.tagline}. Todos los derechos reservados.
+      </span>
+      <span>{SITE.specialist}</span>
+    </div>
+  </div>
+</footer>

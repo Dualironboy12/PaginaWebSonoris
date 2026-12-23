@@ -1,0 +1,59 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Open Sans', system-ui, sans-serif;
+  --font-display: 'Nunito', system-ui, sans-serif;
+
+  --color-brand-blue: #1B7EC2;
+  --color-brand-blue-dark: #145E9A;
+  --color-brand-blue-deeper: #0E4270;
+  --color-brand-blue-light: #EBF4FC;
+  --color-brand-blue-mid: #D0E9F7;
+  --color-brand-green: #00B050;
+  --color-brand-green-dark: #008C3E;
+  --color-brand-green-light: #E6F7EE;
+  --color-brand-gray: #ACA9A1;
+  --color-brand-gray-light: #F5F4F2;
+  --color-brand-gray-mid: #E8E6E2;
+  --color-ink: #1A2B3C;
+  --color-ink-soft: #3D5166;
+  --color-ink-muted: #6B7E8F;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Open Sans', system-ui, sans-serif;
+  color: #1A2B3C;
+  background-color: #ffffff;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Nunito', system-ui, sans-serif;
+  line-height: 1.2;
+}
+
+*:focus-visible {
+  outline: 3px solid #1B7EC2;
+  outline-offset: 2px;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Native <details> mobile menu reset */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}

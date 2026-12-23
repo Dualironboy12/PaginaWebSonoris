@@ -1,0 +1,294 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { ServiceCard } from '@/components/ui/ServiceCard';
+import { SERVICES } from '@/data/services';
+import { SCHEDULE } from '@/data/schedule';
+import { SITE } from '@/data/site';
+
+const featuredServices = SERVICES.slice(0, 4);
+
+const whyItems = [
+  {
+    title: 'Experiencia probada',
+    desc: 'Años de práctica clínica avalan la calidad de nuestros diagnósticos y tratamientos.',
+  },
+  {
+    title: 'Diagnósticos certeros',
+    desc: 'Utilizamos tecnología de punta para resultados precisos y confiables.',
+  },
+  {
+    title: 'Puntualidad',
+    desc: 'Valoramos tu tiempo. Nuestras citas inician a la hora acordada.',
+  },
+  {
+    title: 'Trato humano',
+    desc: 'Paciencia, empatía y atención personalizada en cada consulta.',
+  },
+];
+---
+
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <main class="pt-[72px]">
+    {/* Hero */}
+    <section class="relative bg-brand-blue-deeper overflow-hidden min-h-[84vh] flex items-center">
+      <div
+        class="absolute inset-0 opacity-10"
+        style="background-image: radial-gradient(circle at 20% 50%, #00B050 0%, transparent 40%), radial-gradient(circle at 80% 20%, #1B7EC2 0%, transparent 50%);"
+      />
+      <div
+        class="absolute inset-0"
+        style="background-image: url(&quot;data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='20' cy='20' r='1.5'/%3E%3C/g%3E%3C/svg%3E&quot;);"
+      />
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        {/* Copy */}
+        <div class="text-white">
+          <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-tight mb-6">
+            Cuidado auditivo especializado para{' '}
+            <span class="text-brand-green">toda la familia</span>
+          </h1>
+          <p class="text-white/80 text-lg sm:text-xl leading-relaxed mb-8 max-w-xl">
+            En <strong class="text-white">{SITE.name}</strong> te brindamos diagnóstico certero,
+            tratamiento especializado y la calidez humana que mereces. {SITE.tagline}.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a
+              href="/citas"
+              class="flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green-dark text-white font-bold px-8 py-4 rounded-full text-lg transition-colors duration-200 shadow-lg"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              Agendar mi cita
+            </a>
+            <a
+              href="/servicios"
+              class="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-8 py-4 rounded-full text-lg transition-colors duration-200"
+            >
+              Ver servicios
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="mt-10 flex flex-col sm:flex-row items-start sm:items-center gap-4 text-white/70 text-sm">
+            <a href={SITE.phoneHref} class="flex items-center gap-2 hover:text-white transition-colors">
+              <svg class="w-4 h-4 text-brand-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span class="font-semibold text-white">{SITE.phoneDisplay}</span>
+            </a>
+            <span class="hidden sm:block text-white/30">|</span>
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-brand-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              Lun–Vie, previa cita
+            </span>
+          </div>
+        </div>
+
+        {/* Images */}
+        <div class="relative hidden lg:flex gap-4 h-[520px]">
+          <div class="flex-1 flex flex-col gap-4">
+            <div class="flex-1 rounded-2xl overflow-hidden shadow-2xl">
+              <img
+                src="/images/adulto.jpg"
+                alt="Diagnóstico auditivo para adultos en SONORIS"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+          <div class="flex-1 flex flex-col gap-4 pt-10">
+            <div class="flex-1 rounded-2xl overflow-hidden shadow-2xl">
+              <img
+                src="/images/tamiz.jpg"
+                alt="Tamiz auditivo neonatal en SONORIS"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="flex-shrink-0 rounded-2xl overflow-hidden shadow-2xl h-40">
+              <img
+                src="/images/padres.jpg"
+                alt="Atención pediátrica auditiva para toda la familia"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-0 left-0 right-0">
+        <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 60V30C240 0 480 0 720 30C960 60 1200 60 1440 30V60H0Z" fill="white" />
+        </svg>
+      </div>
+    </section>
+
+    {/* Highlights */}
+    <section class="py-16 bg-white" aria-label="Resumen de atención">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8 max-w-3xl mx-auto">
+          <div class="text-center p-6 rounded-2xl bg-brand-gray-light hover:shadow-md transition-shadow">
+            <div class="font-display font-black text-4xl lg:text-5xl text-brand-blue mb-2">
+              {SERVICES.length}
+            </div>
+            <div class="text-ink-soft text-sm font-medium leading-tight">Estudios y servicios especializados</div>
+          </div>
+          <div class="text-center p-6 rounded-2xl bg-brand-gray-light hover:shadow-md transition-shadow">
+            <div class="font-display font-black text-4xl lg:text-5xl text-brand-green mb-2">
+              Todas
+            </div>
+            <div class="text-ink-soft text-sm font-medium leading-tight">Las edades: bebés, niños y adultos</div>
+          </div>
+          <div class="text-center p-6 rounded-2xl bg-brand-gray-light hover:shadow-md transition-shadow">
+            <div class="font-display font-black text-4xl lg:text-5xl text-brand-green mb-2">
+              100%
+            </div>
+            <div class="text-ink-soft text-sm font-medium leading-tight">Atención personalizada con previa cita</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Why SONORIS */}
+    <section class="py-16 bg-brand-blue-light" aria-labelledby="why-heading">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-xl mx-auto text-center mb-12">
+          <h2 id="why-heading" class="font-display font-black text-3xl sm:text-4xl text-ink mb-4">
+            ¿Por qué elegir {SITE.name}?
+          </h2>
+          <p class="text-ink-soft text-lg">
+            Nos comprometemos con tu bienestar auditivo desde el primer momento.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {whyItems.map(({ title, desc }) => (
+            <div class="bg-white rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
+              <div class="w-10 h-10 bg-brand-green-light rounded-xl flex items-center justify-center mb-4">
+                <svg class="w-5 h-5 text-brand-green" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <h3 class="font-display font-bold text-lg text-ink mb-2">{title}</h3>
+              <p class="text-ink-soft text-sm leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Featured services */}
+    <section class="py-20 bg-white" aria-labelledby="services-heading">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-12">
+          <div>
+            <h2 id="services-heading" class="font-display font-black text-3xl sm:text-4xl text-ink mb-3">
+              Nuestros servicios
+            </h2>
+            <p class="text-ink-soft text-lg max-w-xl">
+              Estudios y tratamientos especializados para todas las edades.
+            </p>
+          </div>
+          <a
+            href="/servicios"
+            class="flex-shrink-0 flex items-center gap-2 text-brand-blue font-bold hover:text-brand-blue-dark transition-colors text-sm"
+          >
+            Ver todos
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {featuredServices.map((service) => (
+            <ServiceCard service={service} compact />
+          ))}
+        </div>
+
+        <div class="text-center mt-10">
+          <a
+            href="/servicios"
+            class="inline-flex items-center gap-2 bg-brand-blue hover:bg-brand-blue-dark text-white font-bold px-8 py-4 rounded-full transition-colors shadow-sm"
+          >
+            Ver catálogo completo
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {/* Schedule strip */}
+    <section class="bg-brand-blue py-16" aria-labelledby="schedule-heading">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="text-white">
+            <h2 id="schedule-heading" class="font-display font-black text-3xl sm:text-4xl mb-4">
+              Horarios de atención
+            </h2>
+            <p class="text-white/80 text-lg mb-6">
+              Agenda tu cita con anticipación. {SITE.appointmentNote}
+            </p>
+            <a
+              href={SITE.phoneHref}
+              class="inline-flex items-center gap-3 bg-white text-brand-blue font-bold px-7 py-4 rounded-full hover:bg-brand-blue-light transition-colors shadow-sm text-lg"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              {SITE.phoneDisplay}
+            </a>
+          </div>
+          <div class="bg-white/10 backdrop-blur rounded-2xl overflow-hidden">
+            {SCHEDULE.map(({ day, hours, closed }, i) => (
+              <div
+                class:list={[
+                  'flex items-center justify-between px-6 py-4',
+                  i < SCHEDULE.length - 1 && 'border-b border-white/10',
+                  closed && 'opacity-50',
+                ]}
+              >
+                <span class="text-white font-semibold">{day}</span>
+                <span class:list={['text-sm font-medium', closed ? 'text-white/60' : 'text-brand-green']}>
+                  {hours}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* CTA banner */}
+    <section class="py-20 bg-white">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+        <div class="bg-brand-green-light rounded-3xl p-10 sm:p-14 border border-brand-green/20">
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-ink mb-4">
+            ¿Tienes dudas sobre tu audición?
+          </h2>
+          <p class="text-ink-soft text-lg mb-8 max-w-xl mx-auto">
+            Una valoración temprana puede marcar la diferencia. Nuestro equipo está listo para ayudarte.
+          </p>
+          <a
+            href="/citas"
+            class="inline-flex items-center gap-2 bg-brand-green hover:bg-brand-green-dark text-white font-bold px-10 py-4 rounded-full text-lg transition-colors shadow-md"
+          >
+            Conoce cómo agendar tu cita
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

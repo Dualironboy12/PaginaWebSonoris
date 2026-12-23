@@ -1,0 +1,112 @@
+---
+import { NAV_ITEMS, SITE } from '@/data/site';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm border-b border-brand-blue-mid">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-[72px] py-3">
+      {/* Logo */}
+      <a
+        href="/"
+        class="flex items-center gap-0 rounded-lg"
+        aria-label={`${SITE.name} — Ir al inicio`}
+      >
+        <img
+          src="/images/logotipo-sonoris.png"
+          alt={`${SITE.name} — ${SITE.tagline}`}
+          class="h-12 w-auto object-contain"
+        />
+      </a>
+
+      {/* Desktop nav */}
+      <nav class="hidden md:flex items-center gap-1" aria-label="Navegación principal">
+        {NAV_ITEMS.map(({ label, href }) => (
+          <a
+            href={href}
+            aria-current={isActive(href) ? 'page' : undefined}
+            class:list={[
+              'px-4 py-2 rounded-lg text-sm font-semibold transition-colors duration-150',
+              isActive(href)
+                ? 'text-brand-blue bg-brand-blue-light'
+                : 'text-ink-soft hover:text-brand-blue hover:bg-brand-blue-light',
+            ]}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+
+      {/* CTA + native mobile menu */}
+      <div class="flex items-center gap-3">
+        <a
+          href="/citas"
+          class="hidden sm:flex items-center gap-2 bg-brand-green hover:bg-brand-green-dark text-white font-bold px-5 py-2.5 rounded-full text-sm transition-colors duration-150 shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          Agendar cita
+        </a>
+
+        <details class="md:hidden group">
+          <summary
+            class="p-2 rounded-lg text-ink-soft hover:bg-brand-blue-light transition-colors cursor-pointer select-none"
+            aria-label="Abrir o cerrar menú de navegación"
+          >
+            <svg class="w-6 h-6 group-open:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+            <svg class="w-6 h-6 hidden group-open:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </summary>
+
+          <nav
+            class="fixed left-0 right-0 top-[72px] bg-white border-t border-brand-gray-mid px-4 py-4 space-y-1 shadow-lg"
+            aria-label="Navegación móvil"
+          >
+            {NAV_ITEMS.map(({ label, href }) => (
+              <a
+                href={href}
+                aria-current={isActive(href) ? 'page' : undefined}
+                class:list={[
+                  'block w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors',
+                  isActive(href)
+                    ? 'text-brand-blue bg-brand-blue-light'
+                    : 'text-ink hover:bg-brand-gray-light',
+                ]}
+              >
+                {label}
+              </a>
+            ))}
+            <div class="pt-2">
+              <a
+                href="/citas"
+                class="w-full flex items-center justify-center gap-2 bg-brand-green hover:bg-brand-green-dark text-white font-bold px-5 py-3 rounded-full transition-colors"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.44a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                Agendar cita
+              </a>
+            </div>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,144 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SCHEDULE } from '@/data/schedule';
+import { SITE } from '@/data/site';
+
+const values = [
+  {
+    title: 'Experiencia',
+    desc: 'Trayectoria clínica brindando atención audiológica especializada en Puebla.',
+  },
+  {
+    title: 'Compromiso',
+    desc: 'Cada paciente recibe un plan de atención diseñado específicamente para sus necesidades.',
+  },
+  {
+    title: 'Calidez',
+    desc: 'Entendemos que las consultas médicas pueden generar ansiedad; nos esforzamos por crear un ambiente tranquilizador.',
+  },
+];
+---
+
+<BaseLayout
+  title="Sobre Nosotros"
+  description="Conoce la misión, los valores, la especialista y los horarios de atención de SONORIS en Puebla."
+>
+  <main class="pt-[72px] min-h-screen bg-white">
+    {/* Page header */}
+    <div class="bg-brand-blue-deeper py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h1 class="font-display font-black text-4xl sm:text-5xl text-white mb-4">Sobre Nosotros</h1>
+        <p class="text-white/80 text-xl max-w-2xl mx-auto">
+          Conoce nuestra historia, misión y al equipo detrás de {SITE.name}.
+        </p>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
+      {/* Mission */}
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center" aria-labelledby="mission-heading">
+        <div>
+          <h2 id="mission-heading" class="font-display font-black text-3xl sm:text-4xl text-ink mb-6">
+            Nuestra misión
+          </h2>
+          <p class="text-ink-soft text-lg leading-relaxed mb-6">
+            En <strong class="text-ink">{SITE.name}</strong> creemos que escuchar bien es fundamental para la
+            calidad de vida. Nos dedicamos a proporcionar diagnóstico auditivo y vestibular de alta precisión,
+            con tecnología de vanguardia y el trato humano que cada paciente merece.
+          </p>
+          <p class="text-ink-soft text-lg leading-relaxed">
+            Desde recién nacidos hasta adultos mayores, acompañamos a nuestros pacientes en cada etapa de su
+            salud auditiva. La certeza en los diagnósticos y la atención personalizada son nuestros compromisos
+            más importantes.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-2xl overflow-hidden h-56 shadow-md">
+            <img
+              src="/images/adulto.jpg"
+              alt="Atención especializada para adultos"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div class="rounded-2xl overflow-hidden h-56 shadow-md mt-8">
+            <img
+              src="/images/tamiz.jpg"
+              alt="Tamiz auditivo neonatal"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Values */}
+      <section aria-labelledby="values-heading">
+        <h2 id="values-heading" class="font-display font-black text-3xl text-ink text-center mb-10">
+          Nuestros valores
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {values.map(({ title, desc }) => (
+            <div class="bg-brand-blue-deeper text-white rounded-2xl p-8 text-center">
+              <h3 class="font-display font-black text-2xl mb-3">{title}</h3>
+              <p class="text-white/80 leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Team */}
+      <section aria-labelledby="team-heading">
+        <h2 id="team-heading" class="font-display font-black text-3xl text-ink text-center mb-10">
+          Nuestro equipo
+        </h2>
+        <div class="max-w-md mx-auto">
+          <div class="bg-white border border-brand-gray-mid rounded-3xl overflow-hidden shadow-md hover:shadow-xl transition-shadow">
+            <div class="h-72 bg-brand-blue-light overflow-hidden">
+              <img
+                src="/images/padres.jpg"
+                alt={`${SITE.specialist}, Audióloga`}
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+            <div class="p-8 text-center">
+              <h3 class="font-display font-black text-2xl text-ink mb-1">
+                {SITE.specialist}
+              </h3>
+              <p class="text-brand-blue font-semibold mb-4">
+                {SITE.specialistRole}
+              </p>
+              <p class="text-ink-soft text-sm leading-relaxed">
+                Especialista con amplia trayectoria en audiología clínica, diagnóstico audiológico pediátrico
+                y adulto, adaptación de auxiliares auditivos y rehabilitación vestibular. Comprometida con la
+                excelencia clínica y el bienestar de cada paciente.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Schedule */}
+      <section aria-labelledby="hours-heading">
+        <h2 id="hours-heading" class="font-display font-black text-3xl text-ink text-center mb-10">
+          Horarios de atención
+        </h2>
+        <div class="max-w-xl mx-auto bg-white border border-brand-gray-mid rounded-2xl overflow-hidden shadow-sm">
+          {SCHEDULE.map(({ day, hours, closed }, i) => (
+            <div
+              class:list={[
+                'flex items-center justify-between px-6 py-4',
+                i < SCHEDULE.length - 1 && 'border-b border-brand-gray-mid',
+                closed && 'opacity-50',
+              ]}
+            >
+              <span class="font-semibold text-ink">{day}</span>
+              <span class:list={['text-sm', closed ? 'text-ink-muted font-medium' : 'text-brand-green font-bold']}>
+                {hours}
+              </span>
+            </div>
+          ))}
+        </div>
+        <p class="text-center text-ink-muted text-sm mt-4">{SITE.appointmentNote}</p>
+      </section>
+    </div>
+  </main>
+</BaseLayout>
